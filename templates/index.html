@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALL ME TOXIC | Novel World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+ --pink:#ff7eb6;
+ --light:#ffe0ef;
+ --purple:#a879d9;
+ --dark:#17101e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#fff5fa;
+ color:#302234;
+ font-family:'Poppins',sans-serif;
+}
+
+header{
+ background:#1b1020;
+ color:white;
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+
+.logo{
+ font-family:'Playfair Display',serif;
+ color:#ff9acb;
+ font-size:26px;
+ letter-spacing:2px;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:8px;
+ font-size:13px;
+}
+
+nav a:hover{color:#ff8fc5}
+
+.hero{
+ min-height:520px;
+ background:linear-gradient(110deg,#211226,#572b58,#b46b9d);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ padding:55px 7%;
+ gap:30px;
+ flex-wrap:wrap;
+}
+
+.hero-text{max-width:550px}
+
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,6vw,65px);
+ color:#ffb9dc;
+ margin-bottom:15px;
+}
+
+.hero p{
+ line-height:1.9;
+ color:#ffe4f2;
+}
+
+.hero .tag{
+ margin-top:18px;
+ display:inline-block;
+ background:#ff8fbe;
+ color:#321b32;
+ padding:12px 25px;
+ border-radius:30px;
+ font-weight:600;
+}
+
+.hero img{
+ width:100%;
+ max-width:300px;
+ max-height:390px;
+ object-fit:cover;
+ border-radius:25px;
+ border:3px solid #ffb5d7;
+ box-shadow:0 0 35px #ff9bca;
+}
+
+.section{
+ padding:55px 7%;
+}
+
+.section-title{
+ font-family:'Playfair Display',serif;
+ font-size:34px;
+ text-align:center;
+ color:#8b477e;
+ margin-bottom:30px;
+}
+
+.categories{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin-bottom:35px;
+}
+
+.cat-btn{
+ border:1px solid #f3b1d0;
+ background:white;
+ color:#8b477e;
+ padding:11px 20px;
+ border-radius:25px;
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.cat-btn.active,.cat-btn:hover{
+ background:#c15e9a;
+ color:white;
+}
+
+.search{
+ display:block;
+ width:min(500px,100%);
+ margin:0 auto 35px;
+ padding:14px 20px;
+ border:1px solid #e8b5d0;
+ border-radius:30px;
+ outline:none;
+ font-family:inherit;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:23px;
+}
+
+.book{
+ background:white;
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 5px 20px #d9b8ce70;
+ transition:.3s;
+}
+
+.book:hover{transform:translateY(-7px)}
+
+.book img{
+ width:100%;
+ height:255px;
+ object-fit:cover;
+}
+
+.book-info{padding:18px}
+
+.book h3{
+ font-family:'Playfair Display',serif;
+ color:#904b80;
+ margin-bottom:8px;
+}
+
+.book p{
+ font-size:12px;
+ color:#806c7c;
+ margin:5px 0;
+}
+
+.sticker{font-size:20px}
+
+.read-btn{
+ display:block;
+ width:100%;
+ margin-top:14px;
+ padding:11px;
+ border:0;
+ border-radius:25px;
+ background:#c15e9a;
+ color:white;
+ cursor:pointer;
+ font-weight:600;
+}
+
+.read-btn:hover{background:#753e80}
+
+.reader{
+ display:none;
+ min-height:100vh;
+ padding:35px 7%;
+}
+
+.reader-box{
+ max-width:850px;
+ margin:25px auto;
+ padding:35px;
+ border-radius:20px;
+ background:#fff;
+ box-shadow:0 5px 30px #0002;
+}
+
+.reader h1{
+ font-family:'Playfair Display',serif;
+ margin-bottom:20px;
+}
+
+.chapter-count{
+ display:inline-block;
+ margin:0 0 18px;
+ padding:7px 14px;
+ border-radius:20px;
+ background:#ffffffaa;
+ font-size:12px;
+ letter-spacing:.5px;
+}
+.reader p{
+ font-size:17px;
+ line-height:2.1;
+ white-space:pre-wrap;
+}
+
+.reader-controls{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
+.reader-controls button{
+ padding:12px 20px;
+ border:0;
+ border-radius:20px;
+ background:#a65b91;
+ color:white;
+ cursor:pointer;
+}
+
+.romantic{background:#fff0f6;color:#783d65}
+.mafia{background:#151219;color:#f1d6e4}
+.sad{background:#dce8f3;color:#40566d}
+.royal{background:#25143b;color:#f8df9d}
+.fantasy{background:#eee5ff;color:#654c91}
+.urdu{background:#f2f0e5;color:#65533b}
+
+footer{
+ background:#1b1020;
+ color:#ffbadc;
+ text-align:center;
+ padding:30px;
+ margin-top:40px;
+ font-size:13px;
+}
+
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{display:flex;flex-wrap:wrap;justify-content:center}
+ .hero{text-align:center}
+ .reader-box{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">♡ CALL ME TOXIC ♡</div>
+ <nav>
+  <a href="#" onclick="showHome()">HOME</a>
+  <a href="#categories">CATEGORIES</a>
+  <a href="#novels">NOVELS</a>
+  <a href="#favourites">FAVOURITES</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-text">
+  <h1>Welcome to My Novel World 🌸</h1>
+  <p>
+   A beautiful world of love, emotions, dreams and stories.
+   Discover your favourite novels and enter a world
+   where every story has its own feelings.
+  </p>
+  <div class="tag">Presented by CALL ME TOXIC ♡</div>
+ </div>
+
+ <img src="{{ url_for('static', filename='images/Roman_Shah_Welcome.png') }}"
+ alt="Roman Shah Anime Character">
+</section>
+
+<section class="section" id="categories">
+ <h2 class="section-title">♡ Explore Categories ♡</h2>
+ <div class="categories" id="categoryButtons"></div>
+</section>
+
+<section class="section" id="novels">
+ <h2 class="section-title">🎀 My Novel Collection 🎀</h2>
+ <input class="search" id="search" placeholder="🔍 Search your favourite novel..." oninput="renderBooks()">
+ <div class="grid" id="bookGrid"></div>
+</section>
+
+<section class="section" id="favourites">
+ <h2 class="section-title">💗 Your Favourite Novels</h2>
+ <div class="grid" id="favouriteGrid"></div>
+</section>
+
+<section class="reader" id="reader">
+ <button class="read-btn" style="width:auto" onclick="showHome()">← Back to Novels</button>
+ <div class="reader-box" id="readerBox">
+  <h1 id="readerTitle"></h1>
+  <div class="chapter-count" id="chapterCount"></div>
+  <p id="chapterText"></p>
+  <div class="reader-controls">
+   <button onclick="changeChapter(-1)">← Previous</button>
+   <button onclick="changeChapter(1)">Next Chapter →</button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ ♡ CALL ME TOXIC ♡
+ <p>A world made of stories, dreams and feelings 🌷</p>
+</footer>
+
+<script>
+
+const categories=[
+"All","Romantic","Mafia","Sad","Royal",
+"Urdu","Fantasy","Complete","Ongoing"
+];
+
+const novels=[
+{
+ title:"Rose of Love",writer:"Call Me Toxic",
+ category:"Romantic",status:"Ongoing",
+ image:"{{ url_for('static', filename='images/covers/rose-of-love.jpg') }}",
+ chapters:[
+  {title:"The Rose at the Window",text:`Areeba had always believed that ordinary days could hide extraordinary moments. Every morning, she visited the little bookshop near her college. It was her quiet corner of the world, filled with old pages, soft music and the scent of roses from the shop next door.
+
+One rainy afternoon, she found a small pink rose tucked inside a book she had never seen before. A note beside it read: “For the person who still believes in beautiful beginnings.” There was no name. Areeba smiled, wondering who had left it there.
+
+When she asked the shopkeeper, he only pointed toward the window. Across the street, a young artist was packing his paintings. He looked up at the same moment. Their eyes met, and for a second the busy street seemed wonderfully quiet.`},
+  {title:"A Name on the Note",text:`The next day, Areeba returned the book to its shelf, but kept the rose pressed between two pages of her diary. She told herself it was only a kind gesture. Still, she found herself looking toward the bookshop window more often than she wanted to admit.
+
+The artist came in just before sunset. His name was Zayan, and he carried a sketchbook filled with little drawings of the city. He explained that the rose and note were part of an art project about kindness. He had hoped someone would find them and add a story of their own.
+
+Areeba wrote a reply on the back of the note: “A beautiful beginning should never be rushed.” Zayan read it, smiled, and asked if she would like to help him finish the project. She agreed—not because she expected a perfect story, but because she wanted to see what the next page might hold.`},
+  {title:"Where the Story Begins",text:`Over the following weeks, Areeba and Zayan collected small stories from people around the neighbourhood. A baker wrote about second chances. A student wrote about courage. An elderly woman wrote about a friendship that had lasted fifty years. Each story became a page in their little book of kindness.
+
+On the final evening, they placed the finished book in the shop window, surrounded by pink roses. Zayan admitted that meeting Areeba had made the project feel more meaningful. Areeba told him that she had enjoyed every page, especially the ones they had written together.
+
+They did not promise forever or pretend that life would always be simple. They simply decided to keep making time for honest conversations, shared dreams and new chapters. Beside the book lay one fresh rose and a final note: “Some stories begin with a flower. The best ones grow with patience.”`}
+ ]
+},
+{
+ title:"Dark Heart",writer:"Call Me Toxic",
+ category:"Mafia",status:"Complete",
+ image:"{{ url_for('static', filename='images/covers/dark-heart.jpg') }}",
+ chapters:[
+  {title:"The Black Envelope",text:`The city looked different after midnight. Rain turned the streets silver, and the old clock tower stood above the rooftops like a silent guard. Sara was closing her father's bookshop when she noticed a black envelope beneath the door. Her name was written on it in careful handwriting.
+
+Inside was a photograph of a missing journal and a short message: “Your father trusted the wrong people. Find the truth before the journal disappears.” Sara felt a chill, but she did not panic. Her father had always taught her that fear was a reason to think clearly, not a reason to act without a plan.
+
+The only clue was a symbol stamped in the corner: a silver raven. Sara recognised it from an old newspaper story about a powerful family whose public business hid a web of secrets.`},
+  {title:"The Raven's Secret",text:`Sara took the envelope to her father's oldest friend, Mr. Hamid. He listened quietly, then told her about the journal: it contained records proving that several families had been cheated by a respected business group. Her father had been gathering evidence so the victims could seek justice.
+
+A young archivist named Rayan offered to help. He knew the city's old records and had no connection to the people involved. Together they searched public archives, compared dates and found that the silver raven symbol belonged to a charitable foundation—not a criminal organisation, as the rumours claimed. Someone had used the symbol to frighten witnesses.
+
+The discovery changed everything. Instead of following the threatening message, Sara and Rayan followed the documents. Each record led them closer to the truth and farther from the trap someone had prepared for them.`},
+  {title:"Truth in the Light",text:`The final record was hidden among the bookshop's old account books. It showed that the missing journal had been placed in a legal archive for safekeeping. Sara contacted the authorities with Mr. Hamid's help and handed over copies of the evidence. The people responsible for the fraud could no longer hide behind their reputation.
+
+When the story became public, the silver raven foundation released a statement explaining that its symbol had been misused. Rayan helped Sara organise the documents so the affected families could understand what had happened.
+
+Weeks later, the bookshop reopened with a new sign: “The Raven Archive—Stories, Records, Truth.” Sara realised that courage was not about becoming feared. It was about refusing to let fear decide what was right. The city's darkest secret had finally been brought into the light.`}
+ ]
+},
+{
+ title:"Broken Dreams",writer:"Call Me Toxic",
+ category:"Sad",status:"Complete",
+ image:"{{ url_for('static', filename='images/covers/broken-dreams.jpg') }}",
+ chapters:[
+  {title:"The Empty Seat",text:`Every afternoon, Hania sat beside the window in the school library. The seat across from her used to belong to her best friend, Maham, who had moved to another city. They had promised to write every week, but slowly their messages became shorter and the silence grew longer.
+
+Hania missed the small things most: sharing lunch, laughing over unfinished homework and talking about dreams that seemed easy when they were together. She kept their old friendship bracelet inside her pencil case, though she had stopped checking her phone every few minutes.
+
+One rainy day, the librarian placed a parcel on her desk. It was from Maham. Inside was a notebook filled with drawings of the places they used to visit and a letter that began, “I am sorry the distance made me quiet.”`},
+  {title:"Letters in the Rain",text:`Hania read the letter twice. Maham explained that moving had been harder than she expected. She had struggled to make friends and felt embarrassed that she did not know how to describe her loneliness. The silence had not meant that she had forgotten Hania. It meant she had not known what to say.
+
+Hania wrote back honestly. She said she had felt forgotten, but she also understood that both of them were learning how to live with change. They began sending voice notes every Sunday and sharing one good thing and one difficult thing from the week.
+
+Their friendship was different now. They could not meet after class or borrow each other's books, but they could still listen. Hania learned that missing someone did not mean she had to remain stuck in the past. A friendship could change shape and still matter.`},
+  {title:"A New Kind of Sunrise",text:`Months later, Maham visited during the spring break. The two friends walked through their old neighbourhood, noticing how familiar streets had changed. The little bakery had a new sign, and the park had fresh benches. They laughed at how seriously they had once planned their futures.
+
+Before Maham left, they sat beside the library window. Hania gave her a matching bracelet, just like the one she had kept. “This time, let's promise to be honest when life gets difficult,” she said. Maham nodded.
+
+The next morning, rain tapped softly against the glass, but Hania no longer saw it as a symbol of goodbye. She opened her notebook and wrote about a new dream: to become someone who could accept change without losing hope. Some dreams break, she realised, so that kinder and wiser ones can grow in their place.`}
+ ]
+},
+{
+ title:"Royal Princess",writer:"Call Me Toxic",
+ category:"Royal",status:"Ongoing",
+ image:"{{ url_for('static', filename='images/covers/royal-princess.jpg') }}",
+ chapters:[
+  {title:"The Crown at Dawn",text:`Princess Elara had grown up inside the golden walls of Aurelian Palace. Tutors taught her history, languages and the formal rules of court, but no one had taught her how to understand the people beyond the palace gates. She wanted to see the kingdom for herself.
+
+On the morning of the spring festival, Elara found a folded map beside her breakfast tray. A note in her late mother's handwriting said: “A crown is not made valuable by gold. It is made worthy by the care it gives.”
+
+With the help of her trusted companion Mira, Elara visited the town in a simple travelling cloak. She saw crowded wells, a closed school and a bridge in need of repair. For the first time, the kingdom's problems were not numbers in a report. They were people waiting to be heard.`},
+  {title:"The Council's Promise",text:`When Elara returned, she presented the town's concerns to the royal council. Some advisers dismissed her observations as festival gossip. Others worried that changing old plans would weaken the crown. Elara listened to every objection, then placed her mother's map on the table.
+
+She proposed a public meeting in each district, where families could explain what they needed most. The council agreed to a trial in three towns. Mira helped organise the meetings, while the palace engineers inspected the damaged bridge and the royal teachers prepared a plan for the closed school.
+
+The work was slower than Elara had imagined. There were budgets to review and disagreements to settle. But each small improvement showed her that leadership was not a grand speech. It was the patience to return, listen again and keep a promise.`},
+  {title:"A Queen in the Making",text:`At the next spring festival, the repaired bridge was open and the village school had welcomed its first new class. Elara stood among the townspeople rather than on the palace balcony. Their thanks made her proud, but she knew the work was only beginning.
+
+The council presented her with a ceremonial crown, asking her to speak. Elara looked at the people gathered below and remembered her mother's note. She promised that the palace would keep listening, even when the truth was uncomfortable.
+
+That evening, she returned the crown to its velvet box and placed the map beside it. The crown could wait for another ceremony. Tomorrow, she would visit the next district. Her kingdom did not need a perfect princess; it needed a thoughtful leader willing to learn.`}
+ ]
+},
+{
+ title:"Dil Ki Duniya",writer:"Call Me Toxic",
+ category:"Urdu",status:"Complete",
+ image:"{{ url_for('static', filename='images/covers/dil-ki-duniya.jpg') }}",
+ chapters:[
+  {title:"Purani Diary",text:`Aiman ko purani cheezon se khaas lagao tha. Usay purani kitaabon ki khushboo, khat aur diary ke safhay bohat pasand thay. Ek din ghar ki almari saaf karte hue usay apni dadi ki diary mili. Pehlay safhay par likha tha: “Insaan ki asal khoobsurati us ke ikhlaaq aur sachay dil mein hoti hai.”
+
+Aiman ne diary parhna shuru ki. Har safhay par dadi ne zindagi ka koi chhota sabaq likha tha—kabhi maafi ke baray mein, kabhi sabr ke baray mein aur kabhi apnon ki qadar ke baray mein. Aakhri safhay par ek adhoora khat tha, jis ka mukhatib naam “Meri pyari dost” tha.
+
+Aiman ne socha ke dadi se is khat ke baray mein zaroor poochay gi. Shayad is diary mein sirf yaadein nahi, ek aisi kahani bhi chhupi thi jo ab tak kisi ne nahi suni thi.`},
+  {title:"Ek Adhoora Khat",text:`Dadi ne khat dekha to kuch dair khamosh rahin. Phir unhon ne bataya ke unki jawani mein unki ek gehri dost thi, Nargis. Zindagi ke halaat aur ghar badalne ki wajah se dono ka rabta toot gaya tha. Dadi ne kai martaba khat likha, magar kabhi bhej na sakin.
+
+Aiman ne narmi se kaha, “Agar aap chahein to hum unhein dhoondhne ki koshish kar sakte hain.” Dadi pehlay hichkichayin, phir unhon ne puranay lifafay se ek pata nikala. Aiman ne ghar walon ki madad se us pate par khat bhej diya.
+
+Kuch hafton baad jawab aaya. Nargis khala ab bhi usi shehar mein rehti thin. Unhon ne likha ke woh bhi purani dosti ko yaad karti rahi hain. Dadi ki aankhon mein khushi ke aansu aa gaye. Kabhi kabhi ek chhota sa qadam saalon ki khamoshi khatam kar deta hai.`},
+  {title:"Dil Se Dil Tak",text:`Itwaar ke din Nargis khala ghar aayin. Dadi ne unhein darwazay par dekha to dono kuch lamhon tak bas ek doosray ka haath pakray khari rahin. Phir purani yaadein, hansi aur baatein ghar mein phail gayin. Aiman door baith kar unki khushi dekhti rahi.
+
+Dadi ne diary Aiman ko de di aur kaha, “Isay sambhal kar rakhna. Is mein meri zindagi ke woh sabaq hain jo main chahti hoon tum kabhi na bhoolo.” Aiman ne diary se ek naya safha khola aur apna pehla jumla likha: “Rishtay waqt maangte hain, aur sachay dil se ki gayi koshish kabhi zaya nahi hoti.”
+
+Us raat Aiman ko samajh aaya ke dil ki duniya sirf mohabbat ke izhaar ka naam nahi. Is mein dosti, maafi, izzat, yaad aur apnon ke liye waqt nikalna bhi shamil hai.`}
+ ]
+},
+{
+ title:"Moonlight Magic",writer:"Call Me Toxic",
+ category:"Fantasy",status:"Ongoing",
+ image:"{{ url_for('static', filename='images/covers/moonlight-magic.jpg') }}",
+ chapters:[
+  {title:"The Lantern in the Forest",text:`On the edge of a quiet village stood an old forest that glowed faintly whenever the moon was full. Most people avoided it, but Liora had always been curious about the tiny lights between its trees. One evening, she found a silver lantern on her windowsill. A note tied to its handle said: “Light the path, but choose your steps wisely.”
+
+The lantern shimmered when Liora held it. A narrow trail appeared beyond the garden wall, leading into the forest. She followed it until she reached a clear pool beneath a tree with blue leaves. There, a small fox with bright violet eyes spoke her name.
+
+“My name is Nemi,” it said. “The moon garden is fading. Only someone who can listen before acting can help us find its lost star.” Liora looked at the lantern and realised that her ordinary evening had become the beginning of something extraordinary.`},
+  {title:"The Map of Starlight",text:`Nemi led Liora to a stone table where a map appeared in the moonlight. Three places were marked: the Whispering Bridge, the Library of Clouds and the Hill of Echoes. Each place held a clue, but the map warned that the path would change whenever someone tried to force it.
+
+At the bridge, Liora heard voices repeating her worries. She wanted to hurry across, but Nemi reminded her to pause. When she listened carefully, she heard a gentle stream beneath the noise and noticed stepping stones hidden under the water. At the cloud library, she solved a riddle by asking the librarian for help instead of pretending to know everything.
+
+The final clue led to the Hill of Echoes. There, Liora understood that the lost star had not been stolen. It had hidden itself because the garden's guardians had stopped caring for one another.`},
+  {title:"The Garden of Light",text:`Liora returned to the moon garden and placed the lantern at the centre of the pool. She asked the guardians to share what had troubled them. One by one, they spoke: one felt ignored, another was afraid of making mistakes, and another had been carrying every responsibility alone.
+
+When they finally listened to one another, a tiny star rose from the water. Its light spread through the blue leaves, across the bridge and into the distant village. The garden began to glow again—not because of a powerful spell, but because its keepers had remembered how to work together.
+
+Nemi thanked Liora and gave her the silver lantern to keep. Back home, Liora placed it beside her window. On clear nights it still shimmered softly, reminding her that magic was not always about changing the world. Sometimes it was about bringing patience, courage and kindness into it.`}
+ ]
+}];
+
+let activeCategory="All";
+let currentBook=null;
+let currentChapter=0;
+let favourites=JSON.parse(localStorage.getItem('callMeToxicFavourites') || '[]');
+
+function makeCategories(){
+ document.getElementById("categoryButtons").innerHTML=
+ categories.map(c=>`
+ <button class="cat-btn ${c===activeCategory?'active':''}"
+ onclick="filterCategory('${c}')">${c}</button>
+ `).join("");
+}
+
+function filterCategory(category){
+ activeCategory=category;
+ makeCategories();
+ renderBooks();
+}
+
+function renderBooks(){
+ let search=document.getElementById("search").value.toLowerCase();
+ let filtered=novels.filter(book=>{
+  let categoryMatch=activeCategory==="All"||
+   activeCategory===book.category||
+   activeCategory===book.status;
+  return categoryMatch&&
+   (book.title.toLowerCase().includes(search)||
+    book.writer.toLowerCase().includes(search));
+ });
+
+ document.getElementById("bookGrid").innerHTML=
+ filtered.map(book=>`
+ <div class="book">
+  <img src="${book.image}" alt="${book.title}">
+  <div class="book-info">
+   <div class="sticker">🎀 🌸 💗</div>
+   <h3>${book.title}</h3>
+   <p>Writer: ${book.writer}</p>
+   <p>Category: ${book.category}</p>
+   <p>Status: ${book.status}</p>
+   <button class="read-btn" onclick="openBook('${book.title}')">Read Novel ♡</button>
+   <button class="read-btn" onclick="toggleFavourite('${book.title}')">♡ Favourite</button>
+  </div>
+ </div>
+ `).join("")||"<p>No novels found.</p>";
+}
+
+function toggleFavourite(title){
+ if(favourites.includes(title)){
+  favourites=favourites.filter(x=>x!==title);
+ }else{favourites.push(title)}
+ renderFavourites();
+}
+
+function renderFavourites(){
+ let fav=novels.filter(b=>favourites.includes(b.title));
+ document.getElementById("favouriteGrid").innerHTML=
+ fav.map(b=>`
+ <div class="book">
+ <img src="${b.image}">
+ <div class="book-info">
+ <h3>${b.title}</h3>
+ <button class="read-btn" onclick="openBook('${b.title}')">Read ♡</button>
+ </div></div>
+ `).join("")||"<p>No favourites saved yet 💗</p>";
+}
+
+function openBook(title){
+ currentBook=novels.find(b=>b.title===title);
+ currentChapter=0;
+
+ document.getElementById("home").style.display="none";
+ document.getElementById("categories").style.display="none";
+ document.getElementById("novels").style.display="none";
+ document.getElementById("favourites").style.display="none";
+ document.getElementById("reader").style.display="block";
+
+ let box=document.getElementById("readerBox");
+ box.className="reader-box "+currentBook.category.toLowerCase();
+ document.getElementById("reader").className=
+ "reader "+currentBook.category.toLowerCase();
+
+ showChapter();
+ window.scrollTo(0,0);
+}
+
+function showChapter(){
+ const chapter=currentBook.chapters[currentChapter];
+ document.getElementById("readerTitle").innerText=
+ currentBook.title+" — "+chapter.title;
+ document.getElementById("chapterCount").innerText=
+ "CHAPTER "+(currentChapter+1)+" OF "+currentBook.chapters.length;
+ document.getElementById("chapterText").innerText=chapter.text;
+}
+
+function changeChapter(direction){
+ let next=currentChapter+direction;
+ if(next<0||next>=currentBook.chapters.length){
+  alert("No more chapters available!");
+  return;
+ }
+ currentChapter=next;
+ showChapter();
+}
+
+function showHome(){
+ document.getElementById("reader").style.display="none";
+ document.getElementById("home").style.display="flex";
+ document.getElementById("categories").style.display="block";
+ document.getElementById("novels").style.display="block";
+ document.getElementById("favourites").style.display="block";
+ window.scrollTo(0,0);
+}
+
+makeCategories();
+renderBooks();
+renderFavourites();
+
+</script>
+</body>
+</html>
